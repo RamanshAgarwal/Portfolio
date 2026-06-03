@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary Meta Tags -->
+  <title>Ramansh Agarwal | Full Stack Developer Portfolio</title>
+  <meta name="title" content="Ramansh Agarwal | Full Stack Developer Portfolio">
+  <meta name="description" content="Portfolio of Ramansh Agarwal - Full Stack Developer specialized in MERN Stack, Java, Node.js, and scalable web solutions.">
+  <meta name="keywords" content="Ramansh Agarwal, Full Stack Developer, MERN Stack, Node.js, Java, MySQL, Portfolio, Software Engineer">
+  <meta name="author" content="Ramansh Agarwal">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ramanshagarwal.dev/">
+  <meta property="og:title" content="Ramansh Agarwal | Full Stack Developer Portfolio">
+  <meta property="og:description" content="Portfolio of Ramansh Agarwal - Full Stack Developer specialized in MERN Stack, Java, Node.js, and scalable web solutions.">
+  <meta property="og:image" content="assets/images/profile.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://ramanshagarwal.dev/">
+  <meta property="twitter:title" content="Ramansh Agarwal | Full Stack Developer Portfolio">
+  <meta property="twitter:description" content="Portfolio of Ramansh Agarwal - Full Stack Developer specialized in MERN Stack, Java, Node.js, and scalable web solutions.">
+  <meta property="twitter:image" content="assets/images/profile.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Theme Script (Executed early to prevent Flash of Unstyled Content) -->
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- Custom Cursor Glow Effects -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-glow" id="custom-cursor-glow"></div>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-gradient-mesh"></div>
+
+  <!-- Premium Preloader Screen -->
+  <div class="preloader" id="preloader">
+    <div class="loader-logo">
+      <svg viewBox="0 0 100 100">
+        <!-- Stylized 'RA' Monogram path -->
+        <path d="M25,75 L25,25 L50,25 C62.5,25 62.5,45 50,45 L25,45 M45,45 L65,75" id="logo-path" />
+      </svg>
+    </div>
+    <div class="loader-progress-bar">
+      <div class="loader-progress" id="loader-progress"></div>
+    </div>
+    <div class="loader-text" id="loader-text">Loading 0%</div>
+  </div>
+
+  <!-- Header Section -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#" class="logo" id="header-logo">
+        <div class="logo-icon">R</div>
+        <div class="logo-text">Ramansh<span>.</span></div>
+      </a>
+      
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#hero" class="nav-link active" id="nav-link-hero">Home</a>
+        <a href="#about" class="nav-link" id="nav-link-about">About</a>
+        <a href="#skills" class="nav-link" id="nav-link-skills">Skills</a>
+        <a href="#projects" class="nav-link" id="nav-link-projects">Projects</a>
+        <a href="#timeline" class="nav-link" id="nav-link-timeline">Experience</a>
+        <a href="#contact" class="nav-link" id="nav-link-contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Light/Dark Mode Switcher -->
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <!-- Sun Icon (Light Mode) -->
+          <svg class="sun-icon" viewBox="0 0 24 24">
+            <path d="M12,18 C8.6862915,18 6,15.3137085 6,12 C6,8.6862915 8.6862915,6 12,6 C15.3137085,6 18,8.6862915 18,12 C18,15.3137085 15.3137085,18 12,18 Z M12,16 C14.209139,16 16,14.209139 16,12 C16,9.790861 14.209139,8 12,8 C9.790861,8 8,9.790861 8,12 C8,14.209139 9.790861,16 12,16 Z M11,1 L13,1 L13,4 L11,4 L11,1 Z M11,20 L13,20 L13,23 L11,23 L11,20 Z M3.51471863,4.92893219 L4.92893219,3.51471863 L7.05025253,5.63603897 L5.63603897,7.05025253 L3.51471863,4.92893219 Z M16.9497475,18.363961 L18.363961,16.9497475 L20.4852814,19.0710678 L19.0710678,20.4852814 L16.9497475,18.363961 Z M1,11 L4,11 L4,13 L1,13 L1,11 Z M20,11 L23,11 L23,13 L20,13 L20,11 Z M3.51471863,19.0710678 L5.63603897,16.9497475 L7.05025253,19.0710678 L4.92893219,20.4852814 L3.51471863,19.0710678 Z M16.9497475,5.63603897 L19.0710678,3.51471863 L20.4852814,5.63603897 L18.363961,7.05025253 L16.9497475,5.63603897 Z"/>
+          </svg>
+          <!-- Moon Icon (Dark Mode) -->
+          <svg class="moon-icon" viewBox="0 0 24 24">
+            <path d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,11.5160479 21.9657064,11.0401211 21.8994793,10.5739343 C20.9168911,11.4746689 19.6019565,12 18.1666667,12 C14.2086259,12 11,8.79137408 11,4.83333333 C11,3.39804348 11.5253311,2.0831089 12.4260657,1.10052069 C11.9598789,1.03429356 11.4839521,1 11,1 C5.4771525,1 1,5.4771525 1,11 C1,16.5228475 5.4771525,22 11,22 Z M11,20 C6.581722,20 3,16.418278 3,12 C3,7.581722 6.581722,4 11,4 C11.0264024,4 11.0527668,4.00010996 11.0790933,4.00032943 C9.82278453,5.68065538 9.08333333,7.74797086 9.08333333,9.98333333 C9.08333333,14.6186259 12.5480408,18.4239849 17.0790933,18.9996706 C17.0527668,18.9998901 17.0264024,19 17,19 C16.5160479,19 16.0401211,18.9657064 15.5739343,18.8994793 C14.6732997,19.6200788 13.5137351,20 12.25,20 C11.831722,20 11.418278,20 11,20 Z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Trigger -->
+        <button class="hamburger" id="hamburger-menu" aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+    <div class="container">
+      <!-- Hero Details -->
+      <div class="hero-content reveal-left">
+        <div class="hero-greeting">
+          <span>Hi There, I am</span>
+        </div>
+        <h1 class="hero-name" id="hero-name">Ramansh Agarwal</h1>
+        <div class="hero-typing">
+          <span>I'm a&nbsp;</span>
+          <span class="typed-text" id="typed-text"></span><span class="typed-cursor">|</span>
+        </div>
+        <p class="hero-description">
+          A forward-thinking Software Engineer specialized in designing scalable architectures, crafting high-performance user interfaces, and solving complex, real-world algorithmic problems.
+        </p>
+        <div class="hero-actions">
+          <a href="assets/resume/resume.pdf" class="btn btn-primary" id="btn-download-resume" download>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+            Download Resume
+          </a>
+          <a href="#contact" class="btn btn-secondary" id="btn-contact-hero">
+            Contact Me
+          </a>
+        </div>
+        
+        <!-- Social Profiles -->
+        <div class="hero-socials">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-link" id="social-github" aria-label="GitHub Profile">
+            <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </a>
+          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link" id="social-linkedin" aria-label="LinkedIn Profile">
+            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer" class="social-link" id="social-leetcode" aria-label="LeetCode Profile">
+            <svg viewBox="0 0 24 24"><path d="M13.483 0a1.374 1.374 0 0 0-.961.414l-9.75 9.75a1.375 1.375 0 0 0 0 1.943l5.093 5.093a1.375 1.375 0 0 0 1.943 0l9.75-9.75a1.375 1.375 0 0 0 0-1.943l-5.093-5.093A1.375 1.375 0 0 0 13.483 0zm.012 2.502l4.243 4.242-9.75 9.75-4.242-4.243 9.75-9.75zm.02 2.829l-6.92 6.921c-.488.488-.488 1.28 0 1.768l2.829 2.828c.488.488 1.28.488 1.768 0l6.92-6.92c.488-.488.488-1.28 0-1.769l-2.829-2.828a1.248 1.248 0 0 0-.883-.377c-.318 0-.638.12-.883.377z"/></svg>
+          </a>
+          <a href="mailto:ramansh.agarwal@example.com" class="social-link" id="social-email" aria-label="Send Email">
+            <svg viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18C2,19.1 2.89,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Portrait Visual with orbit paths -->
+      <div class="hero-media reveal-right">
+        <div class="profile-orbit"></div>
+        <div class="profile-container">
+          <div class="profile-wrapper">
+            <!-- Professional profile image -->
+            <img src="WhatsApp Image 2026-06-03 at 11.34.32 AM.jpeg" alt="Ramansh Agarwal Portrait" class="profile-image">
+          </div>
+          <div class="profile-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Story</span>
+        <h2 class="section-title">About <span>Me</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <!-- Bio Narrative -->
+        <div class="about-text reveal-left">
+          <p>
+            I am a results-oriented <strong>Full Stack Developer</strong> located in India, dedicated to developing robust and scalable web structures. With solid expertise in the MERN Stack, Java, Node.js, and relational databases, I focus on optimizing performance, scalability, and elegant user interfaces.
+          </p>
+          <p>
+            My passion centers on tackling complex real-world challenges through code and designing fluid digital environments. As a software engineer, my objective is to architect high-fidelity systems that make a tangible difference in operations, accessibility, and user satisfaction.
+          </p>
+          
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <span class="highlight-icon">
+                <svg viewBox="0 0 24 24"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/></svg>
+              </span>
+              Clean & Modular Code
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">
+                <svg viewBox="0 0 24 24"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/></svg>
+              </span>
+              MERN Stack Architecture
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">
+                <svg viewBox="0 0 24 24"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/></svg>
+              </span>
+              Advanced Problem Solving
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">
+                <svg viewBox="0 0 24 24"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/></svg>
+              </span>
+              Scalable RESTful APIs
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Cards -->
+        <div class="about-stats reveal-right">
+          <div class="stat-card glass-panel tilt-card">
+            <div class="tilt-inner">
+              <div class="stat-number count-up" data-target="4">0</div>
+              <div class="stat-label">Years of Learning</div>
+            </div>
+          </div>
+          <div class="stat-card glass-panel tilt-card">
+            <div class="tilt-inner">
+              <div class="stat-number count-up" data-target="15">0</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+          </div>
+          <div class="stat-card glass-panel tilt-card">
+            <div class="tilt-inner">
+              <div class="stat-number count-up" data-target="25">0</div>
+              <div class="stat-label">Technologies Mastered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Excellence</span>
+        <h2 class="section-title">My <span>Skills</span></h2>
+      </div>
+
+      <!-- Skill Category Navigation -->
+      <div class="skills-filters reveal">
+        <button class="filter-btn active" data-filter="all" id="btn-filter-all">All</button>
+        <button class="filter-btn" data-filter="frontend" id="btn-filter-frontend">Frontend</button>
+        <button class="filter-btn" data-filter="backend" id="btn-filter-backend">Backend</button>
+        <button class="filter-btn" data-filter="database" id="btn-filter-database">Databases</button>
+        <button class="filter-btn" data-filter="programming" id="btn-filter-programming">Programming</button>
+        <button class="filter-btn" data-filter="tools" id="btn-filter-tools">Tools</button>
+        <button class="filter-btn" data-filter="concepts" id="btn-filter-concepts">Concepts</button>
+      </div>
+
+      <!-- Skills Cards Grid -->
+      <div class="skills-grid stagger-container" id="skills-grid">
+        
+        <!-- Frontend -->
+        <div class="skill-card glass-panel" data-category="frontend">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,2L1,21H23L12,2M12,6L19.53,19H4.47L12,6M11,10V14H13V10H11M11,16V18H13V16H11Z"/></svg>
+          </div>
+          <h3 class="skill-name">HTML5</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="95"></div>
+          </div>
+        </div>
+        <div class="skill-card glass-panel" data-category="frontend">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M3,3V21H21V3H3M5,5H19V19H5V5M7,7V17H17V7H7M9,9H15V15H9V9Z"/></svg>
+          </div>
+          <h3 class="skill-name">CSS3</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="90"></div>
+          </div>
+        </div>
+        <div class="skill-card glass-panel" data-category="frontend,programming">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M3,3H21V21H3V3M7.5,15A1.5,1.5 0 0,0 9,16.5A1.5,1.5 0 0,0 10.5,15V9H9V15H7.5M13,9V10.5H16V12H13V13.5H16V15H13A1.5,1.5 0 0,1 11.5,13.5V10.5A1.5,1.5 0 0,1 13,9H16.5V9H13Z"/></svg>
+          </div>
+          <h3 class="skill-name">JavaScript</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="95"></div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-card glass-panel" data-category="backend">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6Z"/></svg>
+          </div>
+          <h3 class="skill-name">Node.js</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="90"></div>
+          </div>
+        </div>
+        <div class="skill-card glass-panel" data-category="backend">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,2L2,22H22L12,2M12,6L18.8,18H5.2L12,6Z"/></svg>
+          </div>
+          <h3 class="skill-name">Express.js</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="88"></div>
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div class="skill-card glass-panel" data-category="database">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,3C7.58,3 4,4.79 4,7V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V7C20,4.79 16.42,3 12,3M18,7C18,7.74 15.5,9 12,9C8.5,9 6,7.74 6,7C6,6.26 8.5,5 12,5C15.5,5 18,6.26 18,7M18,12C18,12.74 15.5,14 12,14C8.5,14 6,12.74 6,12V9.82C7.62,10.56 9.72,11 12,11C14.28,11 16.38,10.56 18,9.82V12M18,17C18,17.74 15.5,19 12,19C8.5,19 6,17.74 6,17V14.82C7.62,15.56 9.72,16 12,16C14.28,16 16.38,15.56 18,14.82V17Z"/></svg>
+          </div>
+          <h3 class="skill-name">MySQL</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="85"></div>
+          </div>
+        </div>
+        <div class="skill-card glass-panel" data-category="database">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4Z"/></svg>
+          </div>
+          <h3 class="skill-name">MongoDB</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="87"></div>
+          </div>
+        </div>
+
+        <!-- Programming -->
+        <div class="skill-card glass-panel" data-category="programming">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M2,3H22V21H2V3M4,5V19H20V5H4M6,7H14V9H6V7M6,11H18V13H6V11M6,15H12V17H6V15Z"/></svg>
+          </div>
+          <h3 class="skill-name">Java</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="88"></div>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="skill-card glass-panel" data-category="tools">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </div>
+          <h3 class="skill-name">Git & GitHub</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="92"></div>
+          </div>
+        </div>
+        <div class="skill-card glass-panel" data-category="tools">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,8V16L16,12L12,8Z"/></svg>
+          </div>
+          <h3 class="skill-name">Postman</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="85"></div>
+          </div>
+        </div>
+        <div class="skill-card glass-panel" data-category="tools">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M2,3H22V21H2V3M4,5V19H20V5H4M6,7H18V9H6V7M6,11H18V13H6V11M6,15H18V17H6V15Z"/></svg>
+          </div>
+          <h3 class="skill-name">VS Code</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="93"></div>
+          </div>
+        </div>
+
+        <!-- Concepts -->
+        <div class="skill-card glass-panel" data-category="concepts">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,6H13V12H18V14H11V6Z"/></svg>
+          </div>
+          <h3 class="skill-name">REST APIs</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="92"></div>
+          </div>
+        </div>
+        <div class="skill-card glass-panel" data-category="concepts">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6Z"/></svg>
+          </div>
+          <h3 class="skill-name">DSA & OOP</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="88"></div>
+          </div>
+        </div>
+        <div class="skill-card glass-panel" data-category="concepts">
+          <div class="skill-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M11,6H13V12H18V14H11V6Z"/></svg>
+          </div>
+          <h3 class="skill-name">Problem Solving</h3>
+          <div class="skill-progress-bar">
+            <div class="skill-progress" data-percent="90"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Portfolio</span>
+        <h2 class="section-title">Featured <span>Projects</span></h2>
+      </div>
+
+      <!-- Project Filters -->
+      <div class="skills-filters reveal">
+        <button class="filter-btn active" data-proj-filter="all" id="btn-proj-all">All</button>
+        <button class="filter-btn" data-proj-filter="fullstack" id="btn-proj-fullstack">Full Stack</button>
+        <button class="filter-btn" data-proj-filter="frontend" id="btn-proj-frontend">Frontend</button>
+        <button class="filter-btn" data-proj-filter="backend" id="btn-proj-backend">Backend</button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid stagger-container" id="projects-grid">
+        
+        <!-- Project 1: EduHealth Nexus -->
+        <div class="project-card glass-panel" data-proj-category="fullstack,backend">
+          <div class="project-media">
+            <img src="assets/images/project1.png" alt="EduHealth Nexus Dashboard Interface" class="project-image">
+            <div class="project-card-glow"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag-badge">Node.js</span>
+              <span class="tag-badge">MySQL</span>
+              <span class="tag-badge">AI Integration</span>
+              <span class="tag-badge">JavaScript</span>
+            </div>
+            <h3 class="project-title">EduHealth Nexus</h3>
+            <span class="project-subtitle">AI-Powered Wellness & Analytics Platform</span>
+            <p class="project-desc">
+              An advanced student wellbeing and academic analytics dashboard integrating AI Stress Prediction, attendance monitoring, academic data analytics, placement readiness gauges, and parent notification portals.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-git" id="git-proj-eduhealth">
+                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                Source Code
+              </a>
+              <a href="https://demo.com/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-demo" id="demo-proj-eduhealth">
+                <svg viewBox="0 0 24 24"><path d="M19,19H5V5H19M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M14,9H18V5H14M14,12H18V10H14M14,15H18V13H14M6,7H12V5H6M6,10H12V8H6M6,13H12V11H6M6,16H12V14H6"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Smart Task Manager -->
+        <div class="project-card glass-panel" data-proj-category="fullstack,frontend">
+          <div class="project-media">
+            <!-- Custom CSS/SVG Mock Background representing Kanban Layout -->
+            <div class="project-image-fallback">
+              <div class="fallback-logo">
+                <svg viewBox="0 0 24 24"><path d="M19,3H14.82C14.4,1.84 13.3,1 12,1C10.7,1 9.6,1.84 9.18,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3M14,17H7V15H14V17M17,13H7V11H17V13M17,9H7V7H17V9Z"/></svg>
+              </div>
+              <h4 style="margin-bottom: 4px;">Smart Task Manager</h4>
+              <p style="font-size: 0.75rem; color: var(--text-muted);">Interactive Kanban Boards & Real-Time Sync</p>
+            </div>
+            <div class="project-card-glow"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag-badge">JavaScript</span>
+              <span class="tag-badge">Node.js</span>
+              <span class="tag-badge">MongoDB</span>
+              <span class="tag-badge">Express</span>
+            </div>
+            <h3 class="project-title">Smart Task Manager</h3>
+            <span class="project-subtitle">Kanban Productivity Dashboard</span>
+            <p class="project-desc">
+              A collaborative productivity platform containing secure JWT user authentication, task organization, productivity metrics dashboards, and real-time board updates.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-git" id="git-proj-taskmgr">
+                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                Source Code
+              </a>
+              <a href="https://demo.com/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-demo" id="demo-proj-taskmgr">
+                <svg viewBox="0 0 24 24"><path d="M19,19H5V5H19M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M14,9H18V5H14M14,12H18V10H14M14,15H18V13H14M6,7H12V5H6M6,10H12V8H6M6,13H12V11H6M6,16H12V14H6"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: MERN E-Commerce Platform -->
+        <div class="project-card glass-panel" data-proj-category="fullstack,backend">
+          <div class="project-media">
+            <!-- Custom CSS/SVG Mock Background representing Storefront/Payments -->
+            <div class="project-image-fallback">
+              <div class="fallback-logo">
+                <svg viewBox="0 0 24 24"><path d="M17,18A2,2 0 0,1 19,20A2,2 0 0,1 17,22A2,2 0 0,1 15,20A2,2 0 0,1 17,18M7,18A2,2 0 0,1 9,20A2,2 0 0,1 7,22A2,2 0 0,1 5,20A2,2 0 0,1 7,18M7.2,14.63L7.17,14.75A0.25,0.25 0 0,0 7.42,15H19V17H7A2,2 0 0,1 5,15C5,14.44 5.2,13.93 5.53,13.54L6.9,11L3,3H1V1H5L6.6,4.25L19.25,6.09C20.06,6.2 20.65,6.88 20.65,7.7L19.53,12.7A2,2 0 0,1 17.56,14.25H8.7L7.2,14.63M18.8,8H7.9L8.8,12H17.2L18.8,8Z"/></svg>
+              </div>
+              <h4 style="margin-bottom: 4px;">MERN E-Commerce</h4>
+              <p style="font-size: 0.75rem; color: var(--text-muted);">Secure Checkout & Administration Portal</p>
+            </div>
+            <div class="project-card-glow"></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag-badge">React</span>
+              <span class="tag-badge">Node.js</span>
+              <span class="tag-badge">MongoDB</span>
+              <span class="tag-badge">Stripe API</span>
+            </div>
+            <h3 class="project-title">MERN E-Commerce</h3>
+            <span class="project-subtitle">Enterprise Retail Engine</span>
+            <p class="project-desc">
+              A responsive online store featuring product listing filtration, responsive cart drawers, Stripe checkout integrations, and granular admin dashboards to manage sales metrics.
+            </p>
+            <div class="project-links">
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-git" id="git-proj-mermecom">
+                <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                Source Code
+              </a>
+              <a href="https://demo.com/" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-demo" id="demo-proj-mermecom">
+                <svg viewBox="0 0 24 24"><path d="M19,19H5V5H19M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M14,9H18V5H14M14,12H18V10H14M14,15H18V13H14M6,7H12V5H6M6,10H12V8H6M6,13H12V11H6M6,16H12V14H6"/></svg>
+                Live Demo
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section class="section" id="achievements">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Milestones</span>
+        <h2 class="section-title">Key <span>Achievements</span></h2>
+      </div>
+
+      <div class="achievements-grid stagger-container">
+        
+        <!-- Achievement 1: AINCAT Rank -->
+        <div class="achievement-card glass-panel reveal-scale">
+          <div class="achievement-icon">
+            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6Z"/></svg>
+          </div>
+          <div class="achievement-count-box">
+            <div class="achievement-count count-up" data-target="9313">0</div>
+            <div class="achievement-suffix">AIR</div>
+          </div>
+          <h3 class="achievement-title">Rank in AINCAT 2026</h3>
+          <p class="achievement-desc">Achieved an All India Rank (AIR) of 9313 in the nationwide evaluation measuring technical acumen and coding competencies.</p>
+        </div>
+
+        <!-- Achievement 2: Full Stack Projects -->
+        <div class="achievement-card glass-panel reveal-scale">
+          <div class="achievement-icon">
+            <svg viewBox="0 0 24 24"><path d="M12,3L2,12H5V20H19V12H22L12,3M12,7.7L18,13.1V18H6V13.1L12,7.7Z"/></svg>
+          </div>
+          <div class="achievement-count-box">
+            <div class="achievement-count count-up" data-target="10">0</div>
+            <div class="achievement-suffix">+</div>
+          </div>
+          <h3 class="achievement-title">Full Stack Deployments</h3>
+          <p class="achievement-desc">Successfully designed and deployed multiple responsive web applications utilizing Express backend layers and REST architectures.</p>
+        </div>
+
+        <!-- Achievement 3: Problem Solving -->
+        <div class="achievement-card glass-panel reveal-scale">
+          <div class="achievement-icon">
+            <svg viewBox="0 0 24 24"><path d="M12,2C11.3,2 10.6,2.2 10,2.6L4.1,6.5C3.4,7 3,7.8 3,8.7V15.3C3,16.2 3.4,17 4.1,17.5L10,21.4C10.6,21.8 11.3,22 12,22C12.7,22 13.4,21.8 14,21.4L19.9,17.5C20.6,17 21,16.2 21,15.3V8.7C21,7.8 20.6,7 19.9,6.5L14,2.6C13.4,2.2 12.7,2 12,2M12,4L18,8V12L12,10V6M12,12L18,14V18L12,16V12M12,18L6,14V10L12,12V18Z"/></svg>
+          </div>
+          <div class="achievement-count-box">
+            <div class="achievement-count count-up" data-target="500">0</div>
+            <div class="achievement-suffix">+</div>
+          </div>
+          <h3 class="achievement-title">DSA Problems Solved</h3>
+          <p class="achievement-desc">Solved complex algorithmic challenges across various programming platforms, demonstrating deep understanding of algorithms.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Timeline Section -->
+  <section class="section" id="timeline">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Timeline</span>
+        <h2 class="section-title">Education & <span>Journey</span></h2>
+      </div>
+
+      <div class="timeline-wrap">
+        
+        <!-- Timeline Node 1: College -->
+        <div class="timeline-item reveal-left">
+          <div class="timeline-node"></div>
+          <div class="timeline-content glass-panel">
+            <span class="timeline-date">2023 - Present</span>
+            <h3 class="timeline-title">Bachelor of Technology (B.Tech)</h3>
+            <h4 class="timeline-subtitle">Computer Science & Engineering</h4>
+            <p class="timeline-desc">
+              Focusing on core software concepts including object-oriented programming, database management structures, system architectures, and network protocols.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Node 2: School -->
+        <div class="timeline-item reveal-right">
+          <div class="timeline-node"></div>
+          <div class="timeline-content glass-panel">
+            <span class="timeline-date">2021 - 2023</span>
+            <h3 class="timeline-title">Senior Secondary Education</h3>
+            <h4 class="timeline-subtitle">Physics, Chemistry, and Mathematics (PCM)</h4>
+            <p class="timeline-desc">
+              Completed board examinations with high marks, developing a solid foundation in analytical science and computer applications.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline Node 3: Certifications Start -->
+        <div class="timeline-item reveal-left">
+          <div class="timeline-node"></div>
+          <div class="timeline-content glass-panel">
+            <span class="timeline-date">2024</span>
+            <h3 class="timeline-title">MERN Stack & Full-Stack Certifications</h3>
+            <h4 class="timeline-subtitle">Professional Development</h4>
+            <p class="timeline-desc">
+              Underwent intensive specialized courses in Express.js routing, MongoDB collections, React hooks, and asynchronous JavaScript logic flow.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Gallery Section -->
+  <section class="section" id="certifications">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Credentials</span>
+        <h2 class="section-title">Certifications <span>Gallery</span></h2>
+      </div>
+
+      <div class="cert-grid stagger-container">
+        
+        <!-- Certification Card 1 -->
+        <div class="cert-card glass-panel reveal-scale">
+          <div class="cert-media">
+            <!-- Sleek certificate placeholder graphic -->
+            <div class="project-image-fallback">
+              <div class="fallback-logo">
+                <svg viewBox="0 0 24 24"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7A3,3 0 0,1 15,10C15,11.39 14.05,12.55 12.78,12.89L13.78,16H10.22L11.22,12.89C9.95,12.55 9,11.39 9,10A3,3 0 0,1 12,7M12,9A1,1 0 0,0 11,10A1,1 0 0,0 12,11A1,1 0 0,0 13,10A1,1 0 0,0 12,9Z"/></svg>
+              </div>
+              <span style="font-size: 0.8rem; font-weight: 700;">Full Stack MERN Specialization</span>
+            </div>
+          </div>
+          <div class="cert-body">
+            <h3 class="cert-title">MERN Stack Developer Certification</h3>
+            <span class="cert-issuer">Udemy / Coursera</span>
+            <div class="cert-actions">
+              <button class="cert-btn cert-btn-preview" data-cert-name="MERN Stack Developer Certification" data-img-src="assets/certificates/cert-placeholder.png" id="btn-preview-cert-mern">
+                <svg viewBox="0 0 24 24"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"/></svg>
+                Preview
+              </button>
+              <a href="#" class="cert-btn cert-btn-download" download id="btn-download-cert-mern">
+                <svg viewBox="0 0 24 24"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certification Card 2 -->
+        <div class="cert-card glass-panel reveal-scale">
+          <div class="cert-media">
+            <div class="project-image-fallback">
+              <div class="fallback-logo">
+                <svg viewBox="0 0 24 24"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7A3,3 0 0,1 15,10C15,11.39 14.05,12.55 12.78,12.89L13.78,16H10.22L11.22,12.89C9.95,12.55 9,11.39 9,10A3,3 0 0,1 12,7M12,9A1,1 0 0,0 11,10A1,1 0 0,0 12,11A1,1 0 0,0 13,10A1,1 0 0,0 12,9Z"/></svg>
+              </div>
+              <span style="font-size: 0.8rem; font-weight: 700;">Java & Algorithms</span>
+            </div>
+          </div>
+          <div class="cert-body">
+            <h3 class="cert-title">Java Software Architecture Suite</h3>
+            <span class="cert-issuer">Oracle Academy</span>
+            <div class="cert-actions">
+              <button class="cert-btn cert-btn-preview" data-cert-name="Java Software Architecture Suite" data-img-src="assets/certificates/cert-placeholder.png" id="btn-preview-cert-java">
+                <svg viewBox="0 0 24 24"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"/></svg>
+                Preview
+              </button>
+              <a href="#" class="cert-btn cert-btn-download" download id="btn-download-cert-java">
+                <svg viewBox="0 0 24 24"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certification Card 3 -->
+        <div class="cert-card glass-panel reveal-scale">
+          <div class="cert-media">
+            <div class="project-image-fallback">
+              <div class="fallback-logo">
+                <svg viewBox="0 0 24 24"><path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7A3,3 0 0,1 15,10C15,11.39 14.05,12.55 12.78,12.89L13.78,16H10.22L11.22,12.89C9.95,12.55 9,11.39 9,10A3,3 0 0,1 12,7M12,9A1,1 0 0,0 11,10A1,1 0 0,0 12,11A1,1 0 0,0 13,10A1,1 0 0,0 12,9Z"/></svg>
+              </div>
+              <span style="font-size: 0.8rem; font-weight: 700;">Database & SQL Design</span>
+            </div>
+          </div>
+          <div class="cert-body">
+            <h3 class="cert-title">Relational Database Specialist</h3>
+            <span class="cert-issuer">HackerRank Academy</span>
+            <div class="cert-actions">
+              <button class="cert-btn cert-btn-preview" data-cert-name="Relational Database Specialist" data-img-src="assets/certificates/cert-placeholder.png" id="btn-preview-cert-sql">
+                <svg viewBox="0 0 24 24"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z"/></svg>
+                Preview
+              </button>
+              <a href="#" class="cert-btn cert-btn-download" download id="btn-download-cert-sql">
+                <svg viewBox="0 0 24 24"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+                Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Certification Interactive Modal -->
+  <div class="cert-modal" id="cert-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <img src="" alt="Certification Big Preview" class="modal-img" id="modal-img">
+      <h3 class="modal-title" id="modal-title">Certification Title</h3>
+      <a href="" class="btn btn-primary modal-download-btn" id="modal-download-btn" download>
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+        Download Certificate
+      </a>
+    </div>
+  </div>
+
+  <!-- GitHub Activity Section -->
+  <section class="section" id="github">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Activity</span>
+        <h2 class="section-title">GitHub <span>Contributions</span></h2>
+      </div>
+
+      <div class="github-wrap reveal-scale">
+        <div class="github-contrib-card glass-panel">
+          <!-- Profile metadata row -->
+          <div class="github-header-bar">
+            <div class="github-user">
+              <img src="assets/images/profile.png" alt="Ramansh Agarwal GitHub Profile Picture" class="github-avatar">
+              <div class="github-meta">
+                <h3>Ramansh Agarwal</h3>
+                <p>@ramansh-agarwal • Full Stack Developer</p>
+              </div>
+            </div>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" id="btn-github-profile">
+              <svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:middle; fill:currentColor;"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+              View GitHub Profile
+            </a>
+          </div>
+
+          <div class="github-contrib-title">Contributions in the last year</div>
+          
+          <!-- Mock Github Activity Board -->
+          <div class="contrib-grid-scroll">
+            <div class="contrib-grid" id="contrib-grid">
+              <!-- Cells populated dynamically by JS animations.js -->
+            </div>
+          </div>
+
+          <div class="contrib-legend">
+            Less
+            <div class="legend-cells">
+              <div class="legend-cell contrib-level-0"></div>
+              <div class="legend-cell contrib-level-1"></div>
+              <div class="legend-cell contrib-level-2"></div>
+              <div class="legend-cell contrib-level-3"></div>
+              <div class="legend-cell contrib-level-4"></div>
+            </div>
+            More
+          </div>
+        </div>
+
+        <!-- Featured Repo Cards -->
+        <div class="github-repos">
+          
+          <div class="repo-card glass-panel reveal-left">
+            <div class="repo-header">
+              <h4 class="repo-title">
+                <svg viewBox="0 0 24 24"><path d="M19,19H5V5H19M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M14,9H18V5H14M14,12H18V10H14M14,15H18V13H14M6,7H12V5H6M6,10H12V8H6M6,13H12V11H6M6,16H12V14H6"/></svg>
+                eduhealth-nexus
+              </h4>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Public</span>
+            </div>
+            <p class="repo-desc">Source code for the AI-powered student wellness and academic predictor portal built using Node.js & MySQL.</p>
+            <div class="repo-footer">
+              <div class="repo-lang">
+                <span class="repo-lang-dot" style="background-color: #f1e05a;"></span>
+                JavaScript
+              </div>
+              <div class="repo-stats">
+                <span class="repo-stat-item">
+                  <svg viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+                  24
+                </span>
+                <span class="repo-stat-item">
+                  <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21V19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.53,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26V21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg>
+                  8
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="repo-card glass-panel reveal-right">
+            <div class="repo-header">
+              <h4 class="repo-title">
+                <svg viewBox="0 0 24 24"><path d="M19,19H5V5H19M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.89,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M14,9H18V5H14M14,12H18V10H14M14,15H18V13H14M6,7H12V5H6M6,10H12V8H6M6,13H12V11H6M6,16H12V14H6"/></svg>
+                smart-task-manager
+              </h4>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Public</span>
+            </div>
+            <p class="repo-desc">Productivity task board featuring real-time state synchronization, user validation layers, and drag-and-drop mechanics.</p>
+            <div class="repo-footer">
+              <div class="repo-lang">
+                <span class="repo-lang-dot" style="background-color: #f1e05a;"></span>
+                JavaScript
+              </div>
+              <div class="repo-stats">
+                <span class="repo-stat-item">
+                  <svg viewBox="0 0 24 24"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z"/></svg>
+                  16
+                </span>
+                <span class="repo-stat-item">
+                  <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21V19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.53,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26V21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg>
+                  3
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-subtitle">Reach Out</span>
+        <h2 class="section-title">Contact <span>Me</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Details -->
+        <div class="contact-info reveal-left">
+          <h3 class="contact-info-title">Let's build something remarkable together</h3>
+          <p class="contact-info-desc">
+            Seeking to collaborate on an open-source initiative, discussing specialized full-stack opportunities, or looking to ask a technical question? Reach out through any of these coordinates or fill out the form.
+          </p>
+
+          <div class="contact-method-list">
+            <!-- Email -->
+            <div class="contact-method-item">
+              <div class="contact-method-icon">
+                <svg viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18C2,19.1 2.89,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z"/></svg>
+              </div>
+              <div class="contact-method-details">
+                <span class="contact-method-label">Email</span>
+                <a href="mailto:ramansh.agarwal@example.com" class="contact-method-value">ramansh.agarwal@example.com</a>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="contact-method-item">
+              <div class="contact-method-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
+              </div>
+              <div class="contact-method-details">
+                <span class="contact-method-label">Phone</span>
+                <span class="contact-method-value">+91 XXXXX XXXXX</span>
+              </div>
+            </div>
+
+            <!-- Location -->
+            <div class="contact-method-item">
+              <div class="contact-method-icon">
+                <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21V19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.53,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26V21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg>
+              </div>
+              <div class="contact-method-details">
+                <span class="contact-method-label">Location</span>
+                <span class="contact-method-value">India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap glass-panel reveal-right">
+          <form id="contact-form" novalidate>
+            <div class="form-group" id="group-name">
+              <input type="text" id="contact-name" class="form-input" placeholder=" " required autocomplete="name">
+              <label for="contact-name" class="form-label">Full Name</label>
+              <div class="error-msg" id="error-name">Please enter your name.</div>
+            </div>
+
+            <div class="form-group" id="group-email">
+              <input type="email" id="contact-email" class="form-input" placeholder=" " required autocomplete="email">
+              <label for="contact-email" class="form-label">Email Address</label>
+              <div class="error-msg" id="error-email">Please enter a valid email address.</div>
+            </div>
+
+            <div class="form-group" id="group-message">
+              <textarea id="contact-message" class="form-textarea" placeholder=" " required autocomplete="off"></textarea>
+              <label for="contact-message" class="form-label">Your Message</label>
+              <div class="error-msg" id="error-message">Message must be at least 10 characters long.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; height:50px;" id="btn-submit-contact">
+              Send Message
+            </button>
+          </form>
+
+          <!-- Form Submission Success Overlay -->
+          <div class="form-success-overlay" id="form-success-overlay">
+            <div class="success-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z"/></svg>
+            </div>
+            <h3 class="success-title">Message Sent!</h3>
+            <p class="success-desc">Thank you for writing. I will review your message and reply as soon as possible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">R</div>
+            <div class="logo-text">Ramansh<span>.</span></div>
+          </a>
+          <p class="footer-desc">Crafting scalable backend ecosystems and immersive frontend systems with modern digital execution.</p>
+        </div>
+        
+        <div class="footer-links-wrap">
+          <h4 class="footer-links-title">Quick Links</h4>
+          <div class="footer-links">
+            <a href="#hero" class="footer-link">Home</a>
+            <a href="#about" class="footer-link">About</a>
+            <a href="#skills" class="footer-link">Skills</a>
+            <a href="#projects" class="footer-link">Projects</a>
+            <a href="#timeline" class="footer-link">Experience</a>
+            <a href="#contact" class="footer-link">Contact</a>
+          </div>
+        </div>
+
+        <div class="footer-socials-wrap">
+          <h4 class="footer-links-title">Connect</h4>
+          <div class="footer-socials">
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-link" id="footer-github" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link" id="footer-linkedin" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ramansh Agarwal. All Rights Reserved.</p>
+        <p>Built with Passion, HTML5, CSS3, & Vanilla JS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="back-to-top" id="back-to-top" aria-label="Scroll back to top">
+    <svg viewBox="0 0 24 24"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"/></svg>
+  </button>
+
+  <!-- JavaScript Scripts -->
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
